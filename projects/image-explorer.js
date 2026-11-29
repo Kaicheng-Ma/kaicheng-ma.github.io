@@ -1,6 +1,7 @@
 // Native dialog enables keyboard-accessible inspection of original-resolution figures.
 (() => {
- const links=[...document.querySelectorAll('figure a')]; if(!links.length||!HTMLDialogElement.prototype.showModal)return;
+ // Workflow links navigate to sections. Only image links belong in this viewer.
+ const links=[...document.querySelectorAll('figure a:has(img)')]; if(!links.length||!HTMLDialogElement.prototype.showModal)return;
  const dialog=document.createElement('dialog');dialog.className='image-explorer';dialog.setAttribute('aria-label','Project image viewer');
  dialog.innerHTML='<div class="explorer-controls"><button type="button" data-prev aria-label="Previous image">← Previous</button><button type="button" data-close>Close ×</button><button type="button" data-next aria-label="Next image">Next →</button></div><img alt=""><p></p>';
  document.body.append(dialog);let current=0,trigger;

@@ -1,0 +1,294 @@
+/* The award uses the existing amber accent and remains a single keyboard-accessible link. */
+.home-award {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  padding: .75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--warm) 35%, var(--paper));
+  border-inline-start: 3px solid var(--warm);
+  border-radius: 8px;
+  background: linear-gradient(105deg, var(--warm-bg), var(--paper));
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-award:hover,
+.home-award:focus-visible {
+  border-color: var(--warm);
+}
+
+.home-award-mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--warm) 40%, var(--paper));
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--warm-ink);
+}
+
+.home-award-text > * {
+  display: block;
+  line-height: 1.4;
+}
+
+.home-award-event {
+  color: var(--warm-ink);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .065em;
+}
+
+.home-award-project {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.home-award-arrow,
+.project-honor a {
+  color: var(--warm-ink);
+}
+
+.interests li:nth-child(4) {
+  color: var(--accent);
+  background: var(--panel);
+  border-bottom: 2px solid var(--accent-rule);
+}
+
+.internship-cover img {
+  object-position: center;
+}
+
+/* The certificate is legible in the existing image viewer and opens as an image without JavaScript. */
+.project-grid .project-award {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(115px, 22%, 220px);
+  align-items: start;
+  gap: 1.5rem;
+  margin: 0 0 2rem;
+  padding: clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid color-mix(in srgb, var(--warm) 30%, var(--paper));
+  border-inline-start: 3px solid var(--warm);
+  border-radius: 8px;
+  background: linear-gradient(115deg, var(--warm-bg), var(--paper) 85%);
+}
+
+.project-grid .project-award figure {
+  margin: 0;
+  background: var(--paper);
+}
+
+.project-award img,
+.project-evidence-gallery img {
+  display: block;
+  height: auto;
+}
+
+/* The reading order follows the vertical workflow. Each row can contain two related paths. */
+.project-grid figure.mechanism-flow {
+  margin: 0 0 2rem;
+  padding: clamp(.85rem, 2.5vw, 1.65rem);
+  background: linear-gradient(135deg, var(--panel), var(--paper) 70%);
+}
+
+.mechanism-flow figcaption,
+.internship-report-chart figcaption {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.mechanism-flow figcaption strong,
+.internship-report-chart figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.mechanism-flow ol {
+  display: grid;
+  gap: .8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mechanism-flow li {
+  position: relative;
+  min-width: 0;
+  margin-inline-start: 2rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.mechanism-flow li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.55rem;
+  top: 1.1rem;
+  width: .62rem;
+  height: .62rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.mechanism-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.25rem;
+  top: 1.8rem;
+  bottom: -.95rem;
+  border-inline-start: 1px solid var(--accent-rule);
+}
+
+.project-grid .mechanism-flow .flow-stage-title {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 650;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.mechanism-flow li p,
+.mechanism-flow dd {
+  margin: .25rem 0 0;
+  color: var(--muted);
+  font-size: .87rem;
+  line-height: 1.5;
+}
+
+.mechanism-flow .flow-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .65rem 0 0;
+}
+
+.flow-branches > div {
+  padding: .55rem .7rem;
+  border-radius: 5px;
+  background: var(--cool-bg);
+}
+
+.flow-branches > div:nth-child(2) {
+  background: var(--warm-bg);
+}
+
+.flow-branches dt {
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+.mechanism-flow .flow-outcome {
+  margin: .85rem 0 0 2rem;
+  padding: .55rem .75rem;
+  border-inline-start: 2px solid var(--accent-rule);
+  color: var(--accent);
+  background: var(--mint-bg);
+  font-size: .85rem;
+}
+
+/* Plot the report's comparable scores against the same 0–100% scale. */
+.internship-report-chart ul {
+  display: grid;
+  gap: .65rem;
+  margin: .65rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internship-report-chart li {
+  display: grid;
+  grid-template-columns: minmax(5.8rem, 9rem) minmax(0, 1fr) 3.3rem;
+  align-items: center;
+  gap: .65rem;
+  font-size: .86rem;
+}
+
+.internship-report-chart .benchmark-bar {
+  height: .72rem;
+  border-radius: 1rem;
+  background: linear-gradient(to right, var(--accent) var(--score), var(--line) var(--score));
+}
+
+.internship-report-chart > p {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.project-evidence-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+
+.project-grid .project-evidence-gallery figure {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .identity .identity-slogan {
+    max-width: none;
+    font-size: 1.24rem;
+  }
+
+  .mechanism-flow .flow-branches {
+    grid-template-columns: 1fr;
+  }
+
+  .internship-report-chart li {
+    grid-template-columns: minmax(5.8rem, 7rem) minmax(0, 1fr) 3.1rem;
+    gap: .38rem;
+  }
+
+  .project-evidence-gallery,
+  .project-grid .project-award {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid .project-award figure {
+    max-width: 12rem;
+  }
+}
+
+/* Spell out the affiliations in the project header and mark the proposed modeling step. */
+.internship-affiliations {
+  max-width: 64ch;
+  margin-top: .5rem;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.internship-affiliations strong {
+  display: block;
+}
+
+.mechanism-flow .flow-stage-planned {
+  border-style: dashed;
+  border-color: var(--warm);
+  background: color-mix(in srgb, var(--warm-bg) 33%, var(--paper));
+}
+
+.mechanism-flow .flow-stage-planned::before {
+  border-color: var(--warm);
+}
+
+.flow-stage-status {
+  display: inline-block;
+  margin-inline-start: .35rem;
+  padding: .08rem .45rem;
+  border-radius: 4px;
+  background: var(--warm-bg);
+  color: var(--warm-ink);
+  font-size: .73rem;
+  font-weight: 650;
+  vertical-align: middle;
+}
