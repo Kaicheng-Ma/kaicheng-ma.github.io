@@ -292,3 +292,60 @@
   font-weight: 650;
   vertical-align: middle;
 }
+
+/* Keep the award label across the card and anchor the portrait certificate at the lower right. */
+.publication-with-certificate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.25rem, 21%, 10rem);
+  column-gap: clamp(.65rem, 2.5vw, 2.25rem);
+  row-gap: .75rem;
+}
+
+.publication-with-certificate .paper-label {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.publication-certificate {
+  align-self: end;
+  justify-self: end;
+  display: grid;
+  gap: .35rem;
+  width: 100%;
+  color: var(--accent);
+  font-size: .8rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.publication-certificate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+
+.publication-certificate:hover img,
+.publication-certificate:focus-visible img {
+  border-color: var(--accent);
+}
+
+.publication-certificate:hover span,
+.publication-certificate:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Preserve the side-by-side layout at phone widths and align the smaller image with the paper text. */
+@media (max-width: 680px) {
+  .publication-copy {
+    overflow-wrap: anywhere;
+  }
+
+  .publication-certificate {
+    align-self: start;
+    font-size: .72rem;
+    line-height: 1.4;
+  }
+}
