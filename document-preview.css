@@ -1,0 +1,222 @@
+/* Give the reading link priority beside the existing repository link. */
+.project-visible-resources,
+.project-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.document-preview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 0 var(--warm), 0 5px 11px #16365326;
+  font-size: .94rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.document-preview-badge {
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--warm-bg);
+  color: var(--warm-ink);
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .05em;
+}
+
+.document-preview-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.document-preview-link:focus-visible,
+.document-reader :focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+/* The standalone reader uses the academic site's palette and works from local files. */
+.document-reader {
+  margin: 0;
+  color: var(--ink);
+  background: var(--panel);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.document-reader *, .document-reader *::before, .document-reader *::after {
+  box-sizing: border-box;
+}
+
+.document-frame {
+  width: min(74rem, calc(100% - clamp(1rem, 4vw, 4rem)));
+  margin-inline: auto;
+}
+
+.document-header {
+  padding-block: clamp(1rem, 4vw, 2.5rem) 1.25rem;
+}
+
+.document-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+}
+
+.document-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem .7rem;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.document-nav a:hover { background: var(--mint-bg); }
+
+.document-header h1 {
+  margin: .6rem 0 .3rem;
+  font: 600 clamp(1.6rem, 4.5vw, 2.9rem)/1.12 Georgia, serif;
+  text-wrap: balance;
+}
+
+.document-header p, .document-page-status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.document-controls:not([hidden]) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding: .55rem;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.document-controls button, .document-controls select {
+  min-height: 44px;
+  padding: .4rem .55rem;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.document-controls button:not(:disabled) { cursor: pointer; }
+.document-controls button:disabled { opacity: .55; }
+.document-controls label { display: flex; align-items: center; gap: .35rem; }
+.document-page-status { margin-inline-start: auto; }
+
+.document-zoom {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.document-zoom button {
+  min-width: 44px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.document-zoom output {
+  min-width: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.document-pages {
+  --page-scale: 1;
+  overflow-x: auto;
+  overflow-anchor: none;
+  margin-block: .65rem 2rem;
+  padding: 4px 4px 12px;
+}
+
+.document-sheet {
+  width: min(calc(100% * var(--page-scale)), calc(63rem * var(--page-scale)));
+  margin: 0 auto clamp(1rem, 3vw, 2rem);
+}
+
+.document-reader--wide .document-sheet { width: calc(100% * var(--page-scale)); }
+
+.document-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.document-artwork { position: relative; }
+
+/* Place the article's reference links over the corresponding vector text. */
+.document-reference-link,
+.document-reference-target {
+  position: absolute;
+  top: var(--link-top);
+  left: var(--link-left);
+  width: var(--link-width);
+  height: var(--link-height);
+}
+
+.document-reference-link {
+  border-bottom: 1px dotted #23786b9c;
+  border-radius: 2px;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.document-reference-link:hover,
+.document-reference-link:focus-visible,
+.document-reference-target:target {
+  background: #23786b26;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.document-reference-target,
+.document-reference-link {
+  scroll-margin-block-start: var(--reference-scroll-margin, 8rem);
+  scroll-margin-inline: 2rem;
+}
+
+.document-references-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
+.document-sheet figcaption {
+  margin-top: .4rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+/* Keep the reader out of the website's print layout. */
+@media print {
+  .document-reader .document-controls,
+  .document-reader .document-pages { display: none; }
+}
