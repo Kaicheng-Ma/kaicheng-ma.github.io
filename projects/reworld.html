@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Re:World is Kaicheng Ma’s playable Android prototype connecting outdoor exploration with building a personal island.">
+  <title>Re:World — An Outdoor Exploration and Island-Building Game | Kaicheng Ma</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../palettes.css?v=3">
+  <link rel="stylesheet" href="project.css?v=3">
+  <link rel="stylesheet" href="../reading-motion.css?v=3">
+  <link rel="stylesheet" href="../project-highlights.css?v=5">
+  <link rel="stylesheet" href="../reworld.css?v=2">
+  <script src="../reworld.js?v=1" defer></script>
+</head>
+<body class="reworld-detail" id="top" data-palette="ocean">
+  <a class="skip-link" href="#project-content">Skip to case study</a>
+  <div class="project-site">
+    <header class="site-header">
+      <a class="wordmark" href="../index.html"><span class="monogram">KM</span>Kaicheng Ma</a>
+      <nav aria-label="Project navigation">
+        <a href="../index.html#project-reworld">← All projects</a>
+      </nav>
+    </header>
+    <main>
+      <!-- Present the premise, authorship and playable prototype before the technical discussion. -->
+      <header class="project-hero">
+        <p class="eyebrow">Location-based interaction · Android &amp; Unity</p>
+        <h1>Re:World — An Outdoor Exploration and Island-Building Game</h1>
+        <p class="project-lead">What if building a virtual world gave you a reason to go outside? Re:World is a playable Android prototype that turns time outdoors, places visited, and things noticed into progress on a personal island.</p>
+        <p class="role">Kaicheng Ma · Design &amp; Development · December 2026</p>
+      </header>
+
+      <section class="reworld-feature" id="demo" aria-labelledby="demo-title">
+        <div class="reworld-feature-head">
+          <div><h2 id="demo-title">Project demo</h2><p>Outdoor exploration, photo discoveries, and island building</p></div>
+        </div>
+        <div class="reworld-player" data-reworld-player>
+          <video controls playsinline preload="none" poster="../assets/reworld/demo-poster.webp" aria-label="Re:World project demo" tabindex="0">
+            <source src="../assets/reworld/demo.mp4" type="video/mp4">
+            <a href="../assets/reworld/demo.mp4">Open the Re:World demo</a>
+          </video>
+          <button class="reworld-play" type="button" hidden><span class="reworld-play-symbol" aria-hidden="true">▶</span> Watch demo <span class="reworld-play-time">3:15</span></button>
+        </div>
+      </section>
+
+      <div class="project-grid">
+        <aside>
+          <p class="eyebrow">In this project</p>
+          <nav aria-label="On this page">
+            <a href="#demo">Project demo</a>
+            <a href="#outdoor-loop">From a walk to an island</a>
+            <a href="#discovery">Exploration and discovery</a>
+            <a href="#building">Resources, blueprints, and building</a>
+            <a href="#habitats">Making the island come alive</a>
+            <a href="#architecture">Android and Unity architecture</a>
+            <a href="#field-test">Field test and prototype scope</a>
+          </nav>
+        </aside>
+        <article id="project-content">
+          <!-- Explain the whole loop before introducing individual resource rules. -->
+          <section id="outdoor-loop">
+            <h2>From a walk to an island</h2>
+            <p>A short walk can reveal a place you had never visited, or give you time to notice a tree you normally pass. I wanted each kind of experience to count. If you want to build a pond on your island, paying attention to water on your next outing gives that walk a purpose of your choosing.</p>
+            <ul class="reworld-loop" aria-label="Three ways to make progress outdoors">
+              <li><strong>Activity</strong><span>Reach time milestones during a verified outdoor session.</span></li>
+              <li><strong>Exploration</strong><span>Reveal GPS grid cells as you move through real places.</span></li>
+              <li><strong>Discovery</strong><span>Photograph something you notice and record one primary find.</span></li>
+            </ul>
+            <p>The exploration map and the island are separate spaces. The map records where you have been; the island reflects what you choose to build. This lets a player make progress on familiar routes while retaining control over the island’s shape and layout.</p>
+          </section>
+
+          <section id="discovery">
+            <h2>Exploration and discovery</h2>
+            <p>To start an outdoor session, the player captures a wide view for verification. Once the session begins, the map reveals a cell when the app receives a stable GPS reading. That delay helps prevent GPS drift near cell boundaries from counting as a visit. The app keeps the explored grid locally and restores the online basemap when connectivity returns.</p>
+            <figure>
+              <a href="../assets/reworld/map.webp"><img src="../assets/reworld/map.webp" loading="lazy" alt="The same explored cells visible offline and after the AMap basemap is restored"></a>
+              <figcaption>Android 10, v0.2.6. Explored cells persist offline and remain visible after the basemap returns. Map data © AMap.</figcaption>
+            </figure>
+            <p>For a discovery, the player frames a specific thing they want to record. On-device image labeling uses the complete photograph and its center crop to suggest eligible categories. A frame might match both <em>Life</em> and <em>Terra</em>. The player confirms one primary Essence, which makes each journal entry a deliberate observation. If no candidate qualifies, the app offers another chance to compose the photo.</p>
+            <figure>
+              <a href="../assets/reworld/recognition.webp"><img src="../assets/reworld/recognition.webp" loading="lazy" alt="Three real camera results showing a single Flora candidate, no eligible match, and a choice between Life and Terra"></a>
+              <figcaption>Three photo results from a normal-mode field session. The interface shows a single match, a retake prompt, and a choice between two candidates.</figcaption>
+            </figure>
+            <p>The journal preserves the selected category and the photo locally. Duplicate detection gives repeated photos a separate path, so progress rewards distinct observations rather than repeated submissions.</p>
+            <figure class="reworld-portrait">
+              <a href="../assets/reworld/journal.webp"><img src="../assets/reworld/journal.webp" loading="lazy" alt="Field journal with Terra and Flora entries and their recorded rewards"></a>
+              <figcaption>Field Journal in the verification build, with location fields removed from the demonstration records.</figcaption>
+            </figure>
+          </section>
+
+          <section id="building">
+            <h2>Resources, blueprints, and building</h2>
+            <p>Vitality pays for general construction, Essence supplies materials tied to discoveries, and Land supports expansion and terrain changes. A blueprint permanently unlocks a building option. A Flora discovery can unlock a Broadleaf Tree; more ambitious designs such as Emerald Falls and the World Tree ask for a broader mix of discoveries, exploration, or habitat milestones.</p>
+            <figure>
+              <a href="../assets/reworld/blueprints.webp"><img src="../assets/reworld/blueprints.webp" loading="lazy" alt="Four blueprint examples, from a Broadleaf Tree to the World Tree, with their requirements"></a>
+              <figcaption>Representative blueprint requirements, illustrated with the actual Unity assets.</figcaption>
+            </figure>
+            <p>In the builder, selecting an item shows a placement preview. Confirmation checks available space, terrain, and costs before placing it. Once placed, an object can be moved, rotated, or stored. The player can add a neighboring tile and then change its terrain, for example by turning an empty grass tile into water.</p>
+            <div class="reworld-pair">
+              <figure><a href="../assets/reworld/placement.webp"><img src="../assets/reworld/placement.webp" loading="lazy" alt="Green tree placement preview with Confirm and Cancel controls"></a><figcaption>Tree placement preview · v0.2.6 builder demonstration.</figcaption></figure>
+              <figure><a href="../assets/reworld/confirmed.webp"><img src="../assets/reworld/confirmed.webp" loading="lazy" alt="Tree visible on the island after placement is confirmed"></a><figcaption>The tree after confirmation · same isolated builder demonstration.</figcaption></figure>
+              <figure><a href="../assets/reworld/expanded.webp"><img src="../assets/reworld/expanded.webp" loading="lazy" alt="New grass tile adjacent to the original island edge"></a><figcaption>An adjacent grass tile added to the island.</figcaption></figure>
+              <figure><a href="../assets/reworld/water.webp"><img src="../assets/reworld/water.webp" loading="lazy" alt="The same expanded tile converted into water"></a><figcaption>The same tile after a terrain change to water.</figcaption></figure>
+            </div>
+          </section>
+
+          <section id="habitats">
+            <h2>Making the island come alive</h2>
+            <p>Some objects change the immediate surroundings when placed together. A tree and one flower bed leave the butterfly habitat inactive. Adding a second flower bed near the tree activates butterflies around that part of the island. Moving a required object out of range removes the local effect. The player can see how an arrangement changes the landscape as they build.</p>
+            <figure>
+              <picture>
+                <source media="(max-width: 570px)" srcset="../assets/reworld/habitat-closeup.webp">
+                <img src="../assets/reworld/habitat.webp" loading="lazy" alt="The same garden before and after a second flower bed activates butterflies">
+              </picture>
+              <figcaption>Matched Unity renders illustrate the habitat rule. The second flower bed activates the butterfly effect.</figcaption>
+            </figure>
+          </section>
+
+          <section id="architecture">
+            <h2>Android and Unity architecture</h2>
+            <p>A player can take a photo while an outdoor session is still tracking their position. I split the Android work into separate queues for image recognition, activity and GPS, and event storage. This lets image processing proceed independently of location updates, while a single storage worker assigns an unambiguous order to durable events.</p>
+            <dl class="reworld-stack">
+              <div><dt>Android · Kotlin, CameraX, and on-device ML Kit</dt><dd>Capture images, propose discoveries, validate visits, and record the results in SQLite.</dd></div>
+              <div><dt>JNI bridge · ordered events</dt><dd>Pass pending events to Unity and keep them available for retry until the game acknowledges them.</dd></div>
+              <div><dt>Unity · C# world and game state</dt><dd>Apply rewards and building rules, save the updated game state, then acknowledge the events.</dd></div>
+            </dl>
+            <p>If saving fails, the event remains pending. If acknowledgment fails after a successful save, the persisted event ID lets the game recognize a replay and avoid issuing a second reward. This ordering is what lets the prototype carry progress from an outdoor session into a later launch.</p>
+            <figure class="reworld-portrait">
+              <a href="../assets/reworld/monitor.webp"><img src="../assets/reworld/monitor.webp" loading="lazy" alt="Android System Monitor listing the Vision, Activity and Event Storage workers and their queues"></a>
+              <figcaption>System Monitor on the Android verification build, showing the live workers and their queue state.</figcaption>
+            </figure>
+          </section>
+
+          <section id="field-test">
+            <h2>Field test and prototype scope</h2>
+            <p>In one normal-mode Android 10 field run, the app recorded <strong>8 minutes 30 seconds</strong> of activity, revealed <strong>two new map cells</strong>, and accepted <strong>three unique photo discoveries</strong>. I used the rewards from that outing to build a Broadleaf Tree. The tree and the updated balances remained after restarting the app.</p>
+            <div class="reworld-triptych">
+              <figure><a href="../assets/reworld/walk-summary.webp"><img src="../assets/reworld/walk-summary.webp" loading="lazy" alt="Walk summary showing the activity time and exploration progress"></a><figcaption>Outdoor session summary.</figcaption></figure>
+              <figure><a href="../assets/reworld/rewards.webp"><img src="../assets/reworld/rewards.webp" loading="lazy" alt="The task and resource balances earned in the field run"></a><figcaption>Task progress and earned resources.</figcaption></figure>
+              <figure><a href="../assets/reworld/earned-tree.webp"><img src="../assets/reworld/earned-tree.webp" loading="lazy" alt="The Broadleaf Tree built using resources earned in the real outdoor session"></a><figcaption>Tree built with earned resources.</figcaption></figure>
+            </div>
+            <p class="reworld-note">This single-device run verified the path from an outdoor session to persisted construction. Long-term outdoor engagement, performance across devices, and recognition accuracy across a representative dataset are open questions.</p>
+          </section>
+
+          <footer><a href="../index.html#project-reworld">← Back to projects</a><a href="#top">Back to top ↑</a></footer>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script src="image-explorer.js?v=2"></script>
+  <script src="../reading-motion.js?v=1"></script>
+</body>
+</html>
