@@ -37,6 +37,7 @@
 .reworld-feature-head :is(h2, h3) { margin: 0 0 .15rem; font-size: clamp(1.55rem, 3vw, 2.3rem); }
 .reworld-feature-head p { margin: 0; color: var(--muted); }
 .reworld-feature-head a { font-weight: 650; color: var(--accent); text-underline-offset: .24em; }
+.reworld-demo-note { margin: .65rem 0 0; color: var(--muted); font-size: .875rem; }
 
 .reworld-player {
   position: relative;
@@ -82,6 +83,9 @@
 .reworld-detail .reworld-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .reworld-detail .reworld-triptych { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .reworld-detail .reworld-pair figure, .reworld-detail .reworld-triptych figure { margin: 0; }
+/* Match the phone screenshots' displayed scale for the exploration comparison. */
+.reworld-detail .reworld-map-comparison { max-width: 40rem; margin: 1.25rem auto; }
+.reworld-map-comparison strong { color: var(--ink); }
 .reworld-detail .reworld-triptych img { max-height: 24rem; object-fit: contain; }
 .reworld-detail .reworld-portrait { max-width: 23rem; margin-inline: auto; }
 .reworld-detail .reworld-portrait img { max-height: 30rem; object-fit: contain; }
@@ -96,4 +100,5 @@
 .reworld-stack dd { margin: .3rem 0 0; color: var(--muted); }
 @media (max-width: 570px) {
   .reworld-detail .reworld-loop, .reworld-detail .reworld-pair, .reworld-detail .reworld-triptych { grid-template-columns: 1fr; }
+  .reworld-detail .reworld-map-comparison { max-width: 22rem; }
 }
